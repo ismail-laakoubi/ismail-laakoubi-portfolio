@@ -1,0 +1,1489 @@
+<!doctype html> 
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Ismail Laakoubi</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html, body {
+      height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      scroll-behavior: smooth;
+    }
+    
+    .portfolio-wrapper {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: #ffffff;
+      position: relative;
+    }
+    
+    .portfolio-wrapper::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 50% 20%, rgba(102, 126, 234, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+      animation: backgroundPulse 15s ease-in-out infinite;
+    }
+    
+    @keyframes backgroundPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    
+    /* Animated background orbs */
+    .portfolio-wrapper::after {
+      content: '';
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: 
+        radial-gradient(circle at 30% 40%, rgba(102, 126, 234, 0.03) 0%, transparent 30%),
+        radial-gradient(circle at 70% 60%, rgba(118, 75, 162, 0.03) 0%, transparent 30%);
+      animation: orbitRotate 40s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    @keyframes orbitRotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .portfolio-wrapper > * {
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* Navigation */
+    .nav-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(26, 26, 46, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 1.5rem 2rem;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-bar.scrolled {
+      padding: 1rem 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    
+    .nav-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .nav-logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .nav-links a:hover {
+      color: #667eea;
+    }
+    
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    
+    /* Sections */
+    .section {
+      padding: 6rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .section-title {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 3rem;
+      text-align: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #667eea 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      background-size: 200% auto;
+      animation: gradientShift 4s ease infinite;
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #667eea, #764ba2, #667eea, transparent);
+      background-size: 200% auto;
+      border-radius: 2px;
+      animation: gradientShift 4s ease infinite;
+    }
+    
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    
+    /* Hero Section */
+    .hero {
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: 5rem;
+    }
+    
+    .hero-content {
+      max-width: 800px;
+    }
+    
+    .hero-avatar {
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 2rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      box-shadow: 
+        0 20px 60px rgba(102, 126, 234, 0.5),
+        0 0 0 0 rgba(102, 126, 234, 0.4);
+      animation: float 3s ease-in-out infinite, avatarGlow 2s ease-in-out infinite;
+      position: relative;
+    }
+    
+    .hero-avatar::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      right: -10px;
+      bottom: -10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      opacity: 0.3;
+      filter: blur(20px);
+      z-index: -1;
+      animation: avatarPulse 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    @keyframes avatarGlow {
+      0%, 100% { box-shadow: 0 20px 60px rgba(102, 126, 234, 0.5), 0 0 0 0 rgba(102, 126, 234, 0.4); }
+      50% { box-shadow: 0 25px 80px rgba(102, 126, 234, 0.7), 0 0 40px 10px rgba(102, 126, 234, 0.3); }
+    }
+    
+    @keyframes avatarPulse {
+      0%, 100% { transform: scale(1); opacity: 0.3; }
+      50% { transform: scale(1.1); opacity: 0.5; }
+    }
+    
+    .hero-name {
+      font-size: 4rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+      animation: fadeInUp 0.8s ease-out 0.3s both;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    
+    .hero-tagline {
+      font-size: 1.5rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 2rem;
+      font-weight: 300;
+      animation: fadeInUp 0.8s ease-out 0.5s both;
+    }
+    
+    .hero-cta {
+      animation: fadeInUp 0.8s ease-out 0.7s both;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .hero-cta {
+      display: inline-flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    
+    .btn {
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+      display: inline-block;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s ease, height 0.6s ease;
+    }
+    
+    .btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background-size: 200% auto;
+      color: #ffffff;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+      background-position: right center;
+    }
+    
+    .btn-primary:active {
+      transform: translateY(-1px) scale(1.02);
+    }
+    
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.4);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+    }
+    
+    .btn-secondary:active {
+      transform: translateY(-1px) scale(1.02);
+    }
+    
+    /* About Section */
+    .about-content {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 3rem;
+      backdrop-filter: blur(20px);
+      max-width: 800px;
+      margin: 0 auto;
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .about-content::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+      animation: shimmer 3s ease-in-out infinite;
+    }
+    
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+    
+    .about-description {
+      font-size: 1.25rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.9);
+      text-align: center;
+    }
+    
+    /* Skills Section */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .skill-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: default;
+      opacity: 0;
+      transform: translateY(20px);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+      transition: left 0.6s ease;
+    }
+    
+    .skill-card:hover::before {
+      left: 100%;
+    }
+    
+    .skill-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .skill-card:hover {
+      transform: translateY(-15px) scale(1.08);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(102, 126, 234, 0.6);
+      box-shadow: 
+        0 20px 50px rgba(102, 126, 234, 0.3),
+        0 0 30px rgba(102, 126, 234, 0.2);
+    }
+    
+    .skill-card:hover .skill-icon {
+      transform: scale(1.3) rotate(10deg);
+      filter: drop-shadow(0 5px 15px rgba(102, 126, 234, 0.5));
+    }
+    
+    .skill-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      transition: transform 0.3s ease;
+      display: inline-block;
+    }
+    
+    .skill-name {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    
+    /* Projects Section */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+    
+    .project-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 2.5rem;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      opacity: 0;
+      transform: translateY(20px);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      z-index: 0;
+    }
+    
+    .project-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+      transform: rotate(45deg);
+      transition: all 0.8s ease;
+      z-index: 0;
+      opacity: 0;
+    }
+    
+    .project-card:hover::after {
+      left: 100%;
+      opacity: 1;
+    }
+    
+    .project-card > * {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .project-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .project-card:hover {
+      transform: translateY(-15px) scale(1.03);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(102, 126, 234, 0.7);
+      box-shadow: 
+        0 25px 60px rgba(102, 126, 234, 0.4),
+        0 0 40px rgba(102, 126, 234, 0.2);
+    }
+    
+    .project-card:hover::before {
+      opacity: 1;
+    }
+    
+    .project-card:hover .project-icon {
+      transform: scale(1.3) rotate(15deg);
+      filter: drop-shadow(0 8px 20px rgba(102, 126, 234, 0.6));
+    }
+    
+    .project-card:active {
+      transform: translateY(-10px) scale(1.01);
+    }
+    
+    .project-icon {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: inline-block;
+    }
+    
+    .project-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #ffffff;
+    }
+    
+    .project-description {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 1.5rem;
+    }
+    
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .tech-tag {
+      background: rgba(102, 126, 234, 0.2);
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      color: #667eea;
+      border: 1px solid rgba(102, 126, 234, 0.3);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .tech-tag::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .project-card:hover .tech-tag {
+      background: rgba(102, 126, 234, 0.3);
+      border-color: rgba(102, 126, 234, 0.5);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+    
+    .project-card:hover .tech-tag::before {
+      left: 100%;
+    }
+    
+    /* Certificates Section */
+    .certificates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .cert-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      opacity: 0;
+      transform: translateY(20px);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .cert-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(102, 126, 234, 0.15) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      transform: scale(0);
+    }
+    
+    .cert-card:hover::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+    
+    .cert-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .cert-card:hover {
+      transform: translateY(-12px) scale(1.05);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(102, 126, 234, 0.6);
+      box-shadow: 
+        0 20px 50px rgba(102, 126, 234, 0.3),
+        0 0 30px rgba(102, 126, 234, 0.2);
+    }
+    
+    .cert-card:hover .cert-icon {
+      transform: scale(1.3) rotate(-10deg);
+      filter: drop-shadow(0 5px 15px rgba(102, 126, 234, 0.5));
+    }
+    
+    .cert-card:active {
+      transform: translateY(-8px) scale(1.02);
+    }
+    
+    .cert-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      transition: transform 0.3s ease;
+      display: inline-block;
+    }
+    
+    .cert-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+    }
+    
+    .cert-issuer {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 0.5rem;
+    }
+    
+    .cert-year {
+      font-size: 0.875rem;
+      color: rgba(102, 126, 234, 0.8);
+      font-weight: 600;
+    }
+    
+    .cert-hint {
+      font-size: 0.75rem;
+      color: rgba(102, 126, 234, 0.6);
+      margin-top: 0.75rem;
+      font-style: italic;
+    }
+    
+    /* Certificate Modal */
+    .cert-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 2rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .cert-modal.active {
+      display: flex;
+      opacity: 1;
+    }
+    
+    .cert-modal-content {
+      position: relative;
+      max-width: 90%;
+      max-height: 90%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 2rem;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+      transform: scale(0.8);
+      transition: transform 0.3s ease;
+    }
+    
+    .cert-modal.active .cert-modal-content {
+      transform: scale(1);
+    }
+    
+    .cert-modal-image {
+      max-width: 100%;
+      max-height: 70vh;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto;
+    }
+    
+    .cert-modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: #ffffff;
+      transition: all 0.3s ease;
+    }
+    
+    .cert-modal-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: rotate(90deg);
+    }
+    
+    /* Contact Section */
+    .contact-content {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    .contact-description {
+      font-size: 1.25rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 3rem;
+    }
+    
+    .contact-links {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 2rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 50px;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .contact-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: -1;
+    }
+    
+    .contact-link:hover::before {
+      opacity: 1;
+    }
+    
+    .contact-link:hover {
+      border-color: transparent;
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 
+        0 15px 40px rgba(102, 126, 234, 0.5),
+        0 0 30px rgba(102, 126, 234, 0.3);
+    }
+    
+    .contact-link:hover .contact-icon {
+      transform: scale(1.2) rotate(5deg);
+    }
+    
+    .contact-link:active {
+      transform: translateY(-3px) scale(1.02);
+    }
+    
+    .contact-icon {
+      font-size: 1.5rem;
+      transition: transform 0.3s ease;
+    }
+    
+    /* Footer */
+    .footer {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 2rem;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.6);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      
+      .hero-name {
+        font-size: 2.5rem;
+      }
+      
+      .hero-tagline {
+        font-size: 1.25rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .section {
+        padding: 4rem 1.5rem;
+      }
+      
+      .about-content {
+        padding: 2rem;
+      }
+      
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .skills-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="portfolio-wrapper"><!-- Navigation -->
+   <nav class="nav-bar">
+    <div class="nav-content">
+     <div class="nav-logo">
+      IL
+     </div>
+     <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#contact">Contact</a></li>
+     </ul>
+    </div>
+   </nav><!-- Hero Section -->
+   <section id="home" class="hero">
+    <div class="hero-content">
+     <div class="hero-avatar">
+      👨‍💻
+     </div>
+     <h1 id="hero-name" class="hero-name">Ismail Laakoubi</h1>
+     <p id="hero-tagline" class="hero-tagline">DevOps Engineer &amp; Cloud Infrastructure Specialist</p>
+     <div class="hero-cta"><a href="#projects" class="btn btn-primary">View My Work</a> <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="section">
+    <h2 id="about-title-display" class="section-title">About Me</h2>
+    <div class="about-content">
+     <p id="about-description" class="about-description">Passionate DevOps Engineer with expertise in cloud infrastructure, containerization, and automation. I specialize in building scalable, secure, and efficient systems that drive business success.</p>
+    </div>
+   </section><!-- Skills Section -->
+   <section id="skills" class="section">
+    <h2 id="skills-title-display" class="section-title">Technical Skills</h2>
+    <div class="skills-grid">
+     <div class="skill-card">
+      <div class="skill-icon">
+       🐳
+      </div>
+      <div class="skill-name">
+       Docker
+      </div>
+     </div>
+     <div class="skill-card">
+      <div class="skill-icon">
+       ☁️
+      </div>
+      <div class="skill-name">
+       AWS
+      </div>
+     </div>
+     <div class="skill-card">
+      <div class="skill-icon">
+       🐧
+      </div>
+      <div class="skill-name">
+       Linux
+      </div>
+     </div>
+     <div class="skill-card">
+      <div class="skill-icon">
+       🔀
+      </div>
+      <div class="skill-name">
+       Git
+      </div>
+     </div>
+     <div class="skill-card">
+      <div class="skill-icon">
+       🔐
+      </div>
+      <div class="skill-name">
+       Security
+      </div>
+     </div>
+     <div class="skill-card">
+      <div class="skill-icon">
+       ⚙️
+      </div>
+      <div class="skill-name">
+       Kubernetes
+      </div>
+     </div>
+     <div class="skill-card">
+      <div class="skill-icon">
+       🌐
+      </div>
+      <div class="skill-name">
+       Networking
+      </div>
+     </div>
+     <div class="skill-card">
+      <div class="skill-icon">
+       🛡️
+      </div>
+      <div class="skill-name">
+       Firewall
+      </div>
+     </div>
+    </div>
+   </section><!-- Projects Section -->
+   <section id="projects" class="section">
+    <h2 id="projects-title-display" class="section-title">Featured Projects</h2>
+    <div class="projects-grid"><a id="project-1-link" href="https://github.com" target="_blank" rel="noopener noreferrer" class="project-card">
+      <div class="project-icon">
+       🚀
+      </div><h3 id="project-1-title" class="project-title">Cloud Infrastructure Automation</h3><p id="project-1-description" class="project-description">Automated AWS infrastructure deployment using Terraform and CI/CD pipelines, reducing deployment time by 70%.</p>
+      <div class="project-tech" id="project-1-tech-tags"><span class="tech-tag">AWS</span> <span class="tech-tag">Terraform</span> <span class="tech-tag">Docker</span>
+      </div></a> <a id="project-2-link" href="https://github.com" target="_blank" rel="noopener noreferrer" class="project-card">
+      <div class="project-icon">
+       ⚙️
+      </div><h3 id="project-2-title" class="project-title">Container Orchestration Platform</h3><p id="project-2-description" class="project-description">Built a scalable Kubernetes cluster with automated monitoring and logging for microservices architecture.</p>
+      <div class="project-tech" id="project-2-tech-tags"><span class="tech-tag">Kubernetes</span> <span class="tech-tag">Docker</span> <span class="tech-tag">Prometheus</span>
+      </div></a> <a id="project-3-link" href="https://github.com" target="_blank" rel="noopener noreferrer" class="project-card">
+      <div class="project-icon">
+       🔒
+      </div><h3 id="project-3-title" class="project-title">Security Hardening Framework</h3><p id="project-3-description" class="project-description">Developed comprehensive security framework for Linux servers with automated firewall rules and SSH management.</p>
+      <div class="project-tech" id="project-3-tech-tags"><span class="tech-tag">Linux</span> <span class="tech-tag">Bash</span> <span class="tech-tag">iptables</span>
+      </div></a>
+    </div>
+   </section><!-- Certificates Section -->
+   <section id="certificates" class="section">
+    <h2 id="certificates-title-display" class="section-title">Certifications</h2>
+    <div class="certificates-grid">
+     <div class="cert-card" onclick="openCertModal(1)" style="cursor: pointer;">
+      <div class="cert-icon">
+       🏆
+      </div>
+      <h3 id="cert-1-title" class="cert-title">AWS Solutions Architect</h3>
+      <p id="cert-1-issuer" class="cert-issuer">Amazon Web Services</p>
+      <p id="cert-1-year" class="cert-year">2024</p>
+      <p class="cert-hint">Click to view certificate</p>
+     </div>
+     <div class="cert-card" onclick="openCertModal(2)" style="cursor: pointer;">
+      <div class="cert-icon">
+       🏆
+      </div>
+      <h3 id="cert-2-title" class="cert-title">Kubernetes Administrator</h3>
+      <p id="cert-2-issuer" class="cert-issuer">CNCF</p>
+      <p id="cert-2-year" class="cert-year">2023</p>
+      <p class="cert-hint">Click to view certificate</p>
+     </div>
+     <div class="cert-card" onclick="openCertModal(3)" style="cursor: pointer;">
+      <div class="cert-icon">
+       🏆
+      </div>
+      <h3 id="cert-3-title" class="cert-title">Docker Certified Associate</h3>
+      <p id="cert-3-issuer" class="cert-issuer">Docker Inc.</p>
+      <p id="cert-3-year" class="cert-year">2023</p>
+      <p class="cert-hint">Click to view certificate</p>
+     </div>
+     <div class="cert-card" onclick="openCertModal(4)" style="cursor: pointer;">
+      <div class="cert-icon">
+       🏆
+      </div>
+      <h3 id="cert-4-title" class="cert-title">Linux Professional LPIC-2</h3>
+      <p id="cert-4-issuer" class="cert-issuer">LPI</p>
+      <p id="cert-4-year" class="cert-year">2022</p>
+      <p class="cert-hint">Click to view certificate</p>
+     </div>
+    </div>
+   </section><!-- Certificate Modal -->
+   <div id="cert-modal" class="cert-modal" onclick="closeCertModal(event)">
+    <div class="cert-modal-content" onclick="event.stopPropagation()">
+     <div class="cert-modal-close" onclick="closeCertModal(event)">
+      ✕
+     </div><img id="cert-modal-img" class="cert-modal-image" src="" alt="Certificate" onerror="this.src=''; this.alt='Certificate image not available'; this.style.display='none';">
+    </div>
+   </div><!-- Contact Section -->
+   <section id="contact" class="section">
+    <h2 id="contact-title-display" class="section-title">Get In Touch</h2>
+    <div class="contact-content">
+     <p class="contact-description">Let's collaborate on your next project. Feel free to reach out!</p>
+     <div class="contact-links"><a id="email-link" href="mailto:ismail@example.com" class="contact-link"> <span class="contact-icon">📧</span> <span>Email</span> </a> <a id="github-link" href="https://github.com" target="_blank" rel="noopener noreferrer" class="contact-link"> <span class="contact-icon">💻</span> <span>GitHub</span> </a> <a id="linkedin-link" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="contact-link"> <span class="contact-icon">💼</span> <span>LinkedIn</span> </a> <a id="instagram-link" href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="contact-link"> <span class="contact-icon">📸</span> <span>Instagram</span> </a>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="footer">
+    <p id="footer-text">© 2024 Ismail Laakoubi. All rights reserved.</p>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: "#1a1a2e",
+      surface_color: "rgba(255, 255, 255, 0.05)",
+      text_color: "#ffffff",
+      primary_action_color: "#667eea",
+      secondary_action_color: "#764ba2",
+      name: "Ismail Laakoubi",
+      tagline: "DevOps Engineer & Cloud Infrastructure Specialist",
+      about_title: "About Me",
+      about_description: "Passionate DevOps Engineer with expertise in cloud infrastructure, containerization, and automation. I specialize in building scalable, secure, and efficient systems that drive business success.",
+      skills_title: "Technical Skills",
+      projects_title: "Featured Projects",
+      project_1_title: "Cloud Infrastructure Automation",
+      project_1_description: "Automated AWS infrastructure deployment using Terraform and CI/CD pipelines, reducing deployment time by 70%.",
+      project_1_tech: "AWS, Terraform, Docker",
+      project_1_github: "https://github.com",
+      project_2_title: "Container Orchestration Platform",
+      project_2_description: "Built a scalable Kubernetes cluster with automated monitoring and logging for microservices architecture.",
+      project_2_tech: "Kubernetes, Docker, Prometheus",
+      project_2_github: "https://github.com",
+      project_3_title: "Security Hardening Framework",
+      project_3_description: "Developed comprehensive security framework for Linux servers with automated firewall rules and SSH management.",
+      project_3_tech: "Linux, Bash, iptables",
+      project_3_github: "https://github.com",
+      certificates_title: "Certifications",
+      cert_1_title: "AWS Solutions Architect",
+      cert_1_issuer: "Amazon Web Services",
+      cert_1_year: "2024",
+      cert_2_title: "Kubernetes Administrator",
+      cert_2_issuer: "CNCF",
+      cert_2_year: "2023",
+      cert_3_title: "Docker Certified Associate",
+      cert_3_issuer: "Docker Inc.",
+      cert_3_year: "2023",
+      cert_4_title: "Linux Professional LPIC-2",
+      cert_4_issuer: "LPI",
+      cert_4_year: "2022",
+      cert_1_image: "https://via.placeholder.com/800x600/667eea/ffffff?text=AWS+Solutions+Architect",
+      cert_2_image: "https://via.placeholder.com/800x600/667eea/ffffff?text=Kubernetes+Administrator",
+      cert_3_image: "https://via.placeholder.com/800x600/667eea/ffffff?text=Docker+Certified+Associate",
+      cert_4_image: "https://via.placeholder.com/800x600/667eea/ffffff?text=Linux+Professional+LPIC-2",
+      contact_title: "Get In Touch",
+      email: "ismail@example.com",
+      github_url: "https://github.com",
+      linkedin_url: "https://linkedin.com",
+      instagram_url: "https://instagram.com",
+      footer_text: "© 2024 Ismail Laakoubi. All rights reserved.",
+      font_family: "Inter",
+      font_size: 16
+    };
+
+    function openCertModal(certNumber) {
+      const modal = document.getElementById('cert-modal');
+      const img = document.getElementById('cert-modal-img');
+      const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+      
+      img.src = config[`cert_${certNumber}_image`] || defaultConfig[`cert_${certNumber}_image`];
+      img.style.display = 'block';
+      
+      modal.classList.add('active');
+    }
+    
+    function closeCertModal(event) {
+      const modal = document.getElementById('cert-modal');
+      modal.classList.remove('active');
+    }
+    
+    async function onConfigChange(config) {
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseSize = config.font_size || defaultConfig.font_size;
+      
+      const fontFamily = `${customFont}, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`;
+      
+      document.body.style.fontFamily = fontFamily;
+      document.body.style.color = textColor;
+      
+      // Hero
+      const heroName = document.getElementById('hero-name');
+      heroName.textContent = config.name || defaultConfig.name;
+      heroName.style.fontSize = `${baseSize * 4}px`;
+      heroName.style.fontFamily = fontFamily;
+      heroName.style.color = textColor;
+      
+      const heroTagline = document.getElementById('hero-tagline');
+      heroTagline.textContent = config.tagline || defaultConfig.tagline;
+      heroTagline.style.fontSize = `${baseSize * 1.5}px`;
+      heroTagline.style.fontFamily = fontFamily;
+      heroTagline.style.color = textColor;
+      
+      // About
+      const aboutTitle = document.getElementById('about-title-display');
+      aboutTitle.textContent = config.about_title || defaultConfig.about_title;
+      aboutTitle.style.fontSize = `${baseSize * 3}px`;
+      aboutTitle.style.fontFamily = fontFamily;
+      
+      const aboutDesc = document.getElementById('about-description');
+      aboutDesc.textContent = config.about_description || defaultConfig.about_description;
+      aboutDesc.style.fontSize = `${baseSize * 1.25}px`;
+      aboutDesc.style.fontFamily = fontFamily;
+      aboutDesc.style.color = textColor;
+      
+      // Skills
+      const skillsTitle = document.getElementById('skills-title-display');
+      skillsTitle.textContent = config.skills_title || defaultConfig.skills_title;
+      skillsTitle.style.fontSize = `${baseSize * 3}px`;
+      skillsTitle.style.fontFamily = fontFamily;
+      
+      // Projects
+      const projectsTitle = document.getElementById('projects-title-display');
+      projectsTitle.textContent = config.projects_title || defaultConfig.projects_title;
+      projectsTitle.style.fontSize = `${baseSize * 3}px`;
+      projectsTitle.style.fontFamily = fontFamily;
+      
+      for (let i = 1; i <= 3; i++) {
+        const link = document.getElementById(`project-${i}-link`);
+        const title = document.getElementById(`project-${i}-title`);
+        const desc = document.getElementById(`project-${i}-description`);
+        const techContainer = document.getElementById(`project-${i}-tech-tags`);
+        
+        if (link) {
+          link.href = config[`project_${i}_github`] || defaultConfig[`project_${i}_github`];
+        }
+        
+        if (title) {
+          title.textContent = config[`project_${i}_title`] || defaultConfig[`project_${i}_title`];
+          title.style.fontSize = `${baseSize * 1.75}px`;
+          title.style.fontFamily = fontFamily;
+          title.style.color = textColor;
+        }
+        
+        if (desc) {
+          desc.textContent = config[`project_${i}_description`] || defaultConfig[`project_${i}_description`];
+          desc.style.fontSize = `${baseSize}px`;
+          desc.style.fontFamily = fontFamily;
+          desc.style.color = textColor;
+        }
+        
+        if (techContainer) {
+          const techString = config[`project_${i}_tech`] || defaultConfig[`project_${i}_tech`];
+          const techs = techString.split(',').map(t => t.trim());
+          techContainer.innerHTML = techs.map(tech => 
+            `<span class="tech-tag" style="font-size: ${baseSize * 0.875}px; font-family: ${fontFamily};">${tech}</span>`
+          ).join('');
+        }
+      }
+      
+      // Certificates
+      const certsTitle = document.getElementById('certificates-title-display');
+      certsTitle.textContent = config.certificates_title || defaultConfig.certificates_title;
+      certsTitle.style.fontSize = `${baseSize * 3}px`;
+      certsTitle.style.fontFamily = fontFamily;
+      
+      for (let i = 1; i <= 4; i++) {
+        const title = document.getElementById(`cert-${i}-title`);
+        const issuer = document.getElementById(`cert-${i}-issuer`);
+        const year = document.getElementById(`cert-${i}-year`);
+        
+        if (title) {
+          title.textContent = config[`cert_${i}_title`] || defaultConfig[`cert_${i}_title`];
+          title.style.fontSize = `${baseSize * 1.25}px`;
+          title.style.fontFamily = fontFamily;
+          title.style.color = textColor;
+        }
+        
+        if (issuer) {
+          issuer.textContent = config[`cert_${i}_issuer`] || defaultConfig[`cert_${i}_issuer`];
+          issuer.style.fontSize = `${baseSize}px`;
+          issuer.style.fontFamily = fontFamily;
+          issuer.style.color = textColor;
+        }
+        
+        if (year) {
+          year.textContent = config[`cert_${i}_year`] || defaultConfig[`cert_${i}_year`];
+          year.style.fontSize = `${baseSize * 0.875}px`;
+          year.style.fontFamily = fontFamily;
+        }
+      }
+      
+      // Contact
+      const contactTitle = document.getElementById('contact-title-display');
+      contactTitle.textContent = config.contact_title || defaultConfig.contact_title;
+      contactTitle.style.fontSize = `${baseSize * 3}px`;
+      contactTitle.style.fontFamily = fontFamily;
+      
+      const emailLink = document.getElementById('email-link');
+      emailLink.href = `mailto:${config.email || defaultConfig.email}`;
+      
+      const githubLink = document.getElementById('github-link');
+      githubLink.href = config.github_url || defaultConfig.github_url;
+      
+      const linkedinLink = document.getElementById('linkedin-link');
+      linkedinLink.href = config.linkedin_url || defaultConfig.linkedin_url;
+      
+      const instagramLink = document.getElementById('instagram-link');
+      instagramLink.href = config.instagram_url || defaultConfig.instagram_url;
+      
+      // Footer
+      const footerText = document.getElementById('footer-text');
+      footerText.textContent = config.footer_text || defaultConfig.footer_text;
+      footerText.style.fontSize = `${baseSize}px`;
+      footerText.style.fontFamily = fontFamily;
+      footerText.style.color = textColor;
+      
+      // Apply colors to buttons
+      const primaryBtns = document.querySelectorAll('.btn-primary');
+      primaryBtns.forEach(btn => {
+        btn.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${config.secondary_action_color || defaultConfig.secondary_action_color} 100%)`;
+        btn.style.color = textColor;
+        btn.style.fontSize = `${baseSize}px`;
+        btn.style.fontFamily = fontFamily;
+      });
+      
+      const secondaryBtns = document.querySelectorAll('.btn-secondary');
+      secondaryBtns.forEach(btn => {
+        btn.style.color = textColor;
+        btn.style.fontSize = `${baseSize}px`;
+        btn.style.fontFamily = fontFamily;
+      });
+      
+      const contactLinks = document.querySelectorAll('.contact-link');
+      contactLinks.forEach(link => {
+        link.style.color = textColor;
+        link.style.fontSize = `${baseSize}px`;
+        link.style.fontFamily = fontFamily;
+      });
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+            set: (value) => {
+              config.primary_action_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ primary_action_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            if (window.elementSdk) window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            if (window.elementSdk) window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["name", config.name || defaultConfig.name],
+        ["tagline", config.tagline || defaultConfig.tagline],
+        ["about_title", config.about_title || defaultConfig.about_title],
+        ["about_description", config.about_description || defaultConfig.about_description],
+        ["skills_title", config.skills_title || defaultConfig.skills_title],
+        ["projects_title", config.projects_title || defaultConfig.projects_title],
+        ["project_1_title", config.project_1_title || defaultConfig.project_1_title],
+        ["project_1_description", config.project_1_description || defaultConfig.project_1_description],
+        ["project_1_tech", config.project_1_tech || defaultConfig.project_1_tech],
+        ["project_1_github", config.project_1_github || defaultConfig.project_1_github],
+        ["project_2_title", config.project_2_title || defaultConfig.project_2_title],
+        ["project_2_description", config.project_2_description || defaultConfig.project_2_description],
+        ["project_2_tech", config.project_2_tech || defaultConfig.project_2_tech],
+        ["project_2_github", config.project_2_github || defaultConfig.project_2_github],
+        ["project_3_title", config.project_3_title || defaultConfig.project_3_title],
+        ["project_3_description", config.project_3_description || defaultConfig.project_3_description],
+        ["project_3_tech", config.project_3_tech || defaultConfig.project_3_tech],
+        ["project_3_github", config.project_3_github || defaultConfig.project_3_github],
+        ["certificates_title", config.certificates_title || defaultConfig.certificates_title],
+        ["cert_1_title", config.cert_1_title || defaultConfig.cert_1_title],
+        ["cert_1_issuer", config.cert_1_issuer || defaultConfig.cert_1_issuer],
+        ["cert_1_year", config.cert_1_year || defaultConfig.cert_1_year],
+        ["cert_2_title", config.cert_2_title || defaultConfig.cert_2_title],
+        ["cert_2_issuer", config.cert_2_issuer || defaultConfig.cert_2_issuer],
+        ["cert_2_year", config.cert_2_year || defaultConfig.cert_2_year],
+        ["cert_3_title", config.cert_3_title || defaultConfig.cert_3_title],
+        ["cert_3_issuer", config.cert_3_issuer || defaultConfig.cert_3_issuer],
+        ["cert_3_year", config.cert_3_year || defaultConfig.cert_3_year],
+        ["cert_4_title", config.cert_4_title || defaultConfig.cert_4_title],
+        ["cert_4_issuer", config.cert_4_issuer || defaultConfig.cert_4_issuer],
+        ["cert_4_year", config.cert_4_year || defaultConfig.cert_4_year],
+        ["cert_1_image", config.cert_1_image || defaultConfig.cert_1_image],
+        ["cert_2_image", config.cert_2_image || defaultConfig.cert_2_image],
+        ["cert_3_image", config.cert_3_image || defaultConfig.cert_3_image],
+        ["cert_4_image", config.cert_4_image || defaultConfig.cert_4_image],
+        ["contact_title", config.contact_title || defaultConfig.contact_title],
+        ["email", config.email || defaultConfig.email],
+        ["github_url", config.github_url || defaultConfig.github_url],
+        ["linkedin_url", config.linkedin_url || defaultConfig.linkedin_url],
+        ["instagram_url", config.instagram_url || defaultConfig.instagram_url],
+        ["footer_text", config.footer_text || defaultConfig.footer_text]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+    
+    // Scroll reveal animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+    
+    // Observe sections
+    document.querySelectorAll('.section').forEach(section => {
+      observer.observe(section);
+    });
+    
+    // Observe cards with stagger effect
+    document.querySelectorAll('.skill-card').forEach((card, index) => {
+      card.style.transitionDelay = `${index * 0.1}s`;
+      observer.observe(card);
+    });
+    
+    document.querySelectorAll('.project-card').forEach((card, index) => {
+      card.style.transitionDelay = `${index * 0.15}s`;
+      observer.observe(card);
+    });
+    
+    document.querySelectorAll('.cert-card').forEach((card, index) => {
+      card.style.transitionDelay = `${index * 0.1}s`;
+      observer.observe(card);
+    });
+    
+    // Navbar scroll effect
+    const navbar = document.querySelector('.nav-bar');
+    const wrapper = document.querySelector('.portfolio-wrapper');
+    
+    wrapper.addEventListener('scroll', () => {
+      if (wrapper.scrollTop > 100) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+    
+    // Add smooth scroll for nav links
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.getAttribute('href');
+        const targetSection = document.querySelector(targetId);
+        if (targetSection) {
+          targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ac4e6cf236c1f90',t:'MTc2NTQ1NTI2NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
+
